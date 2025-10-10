@@ -1,11 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
-import AuthService from '../services/authService'
+import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+import AuthService from '../services/authService';
+import LoadingScreen from "../components/LoadingScreen";// Import the LoadingScreen component
 
 const CursorRing = ({ active }) => {
-  const size = active ? 60 : 30
-  const color = active ? '#256a34' : '#4caf5080' // dark green when active, transparent green otherwise
+  const size = active ? 60 : 30;
+  const color = active ? '#256a34' : '#4caf5080'; // dark green when active, transparent green otherwise
 
   return (
     <motion.div
@@ -23,84 +24,89 @@ const CursorRing = ({ active }) => {
         zIndex: 9999,
       }}
     />
-  )
-}
+  );
+};
 
 const Login = ({ onLogin }) => {
-  const cursorX = useMotionValue(0)
-  const cursorY = useMotionValue(0)
-  const springX = useSpring(cursorX, { stiffness: 150, damping: 20 })
-  const springY = useSpring(cursorY, { stiffness: 150, damping: 20 })
-  const [activeHover, setActiveHover] = useState(false)
-  const containerRef = useRef(null)
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  const springX = useSpring(cursorX, { stiffness: 150, damping: 20 });
+  const springY = useSpring(cursorY, { stiffness: 150, damping: 20 });
+  const [activeHover, setActiveHover] = useState(false);
+  const containerRef = useRef(null);
 
   const handleMouseMove = (e) => {
     if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect()
-      cursorX.set(e.clientX - rect.left)
-      cursorY.set(e.clientY - rect.top)
+      const rect = containerRef.current.getBoundingClientRect();
+      cursorX.set(e.clientX - rect.left);
+      cursorY.set(e.clientY - rect.top);
     }
-  }
+  };
 
-  const [formData, setFormData] = useState({ email: '', password: '', role: 'Farmer' })
-  const [errors, setErrors] = useState({})
-  const [isLoading, setIsLoading] = useState(false)
-  const [serverError, setServerError] = useState('')
+  const [formData, setFormData] = useState({ email: '', password: '', role: 'Farmer' });
+  const [errors, setErrors] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }))
+      setErrors((prev) => ({ ...prev, [name]: '' }));
     }
     // Clear server error when user starts typing
     if (serverError) {
-      setServerError('')
+      setServerError('');
     }
-  }
+  };
 
   const validateForm = () => {
-    const newErrors = {}
+    const newErrors = {};
     if (!formData.email) {
-      newErrors.email = 'Email is required'
+      newErrors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Email is invalid'
+      newErrors.email = 'Email is invalid';
     }
     if (!formData.password) {
-      newErrors.password = 'Password is required'
+      newErrors.password = 'Password is required';
     } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters'
+      newErrors.password = 'Password must be at least 6 characters';
     }
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
     
     if (validateForm()) {
-      setIsLoading(true)
-      setServerError('')
+      setIsLoading(true);
+      setServerError('');
       
       try {
-        const response = await AuthService.login(formData.email, formData.password)
+        const response = await AuthService.login(formData.email, formData.password);
         
         // Update the user data with role from form if needed
         const userData = {
           ...response.user,
           role: formData.role // Use the role selected in the form
-        }
+        };
         
         // Call the onLogin prop to update app state
-        onLogin(userData)
+        onLogin(userData);
         
       } catch (error) {
-        console.error('Login error:', error)
-        setServerError(error.message || 'Login failed. Please try again.')
+        console.error('Login error:', error);
+        setServerError(error.message || 'Login failed. Please try again.');
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
     }
+  };
+
+  // Render loading screen when isLoading is true
+  if (isLoading) {
+    return <LoadingScreen />;
   }
 
   return (
@@ -171,7 +177,6 @@ const Login = ({ onLogin }) => {
           </motion.p>
         </div>
 
-        {/* Server Error Message */}
         {serverError && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -317,7 +322,9 @@ const Login = ({ onLogin }) => {
           >
             <option value="Farmer">Farmer</option>
             <option value="Consumer">Consumer</option>
+            <option value="Wholesaler">Wholesaler</option>
             <option value="Retailer">Retailer</option>
+            <option value="Admin">Admin</option>
           </select>
         </div>
 
@@ -358,7 +365,7 @@ const Login = ({ onLogin }) => {
         </p>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;

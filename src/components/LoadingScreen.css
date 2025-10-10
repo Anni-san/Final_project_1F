@@ -1,0 +1,129 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #e6f3e6 0%, #d4e8d5 50%, #f5f0e5 100%);
+  position: relative;
+  overflow: hidden;
+  animation: bgPulse 4s infinite ease-in-out;
+}
+
+.blockchain-ring {
+  width: 120px;
+  height: 120px;
+  border: 3px solid #2e7d32;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px #2e7d32, 0 0 30px #4caf50;
+  animation: ringSpin 2s infinite linear;
+}
+
+.blockchain-ring span {
+  color: #2e7d32;
+  font-family: 'Arial', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 0 10px #2e7d32, 0 0 20px #4caf50;
+  animation: textGlow 1.5s infinite alternate;
+}
+
+.growing-plant {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: plantRise 2s infinite ease-in-out;
+}
+
+.plant-stem {
+  width: 6px;
+  height: 60px;
+  background: linear-gradient(180deg, #2e7d32 0%, #4caf50 100%);
+  position: relative;
+  border-radius: 3px;
+  box-shadow: 0 0 12px #2e7d32;
+}
+
+.plant-leaves {
+  width: 40px;
+  height: 25px;
+  background: linear-gradient(45deg, #2e7d32, #66bb6a);
+  position: absolute;
+  top: -5px;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 0 20px #4caf50;
+  animation: leavesFlutter 1.5s infinite alternate;
+}
+
+.plant-base {
+  width: 20px;
+  height: 10px;
+  background: linear-gradient(90deg, #8d6e63, #a1887f);
+  border-radius: 50%;
+  margin-top: -5px;
+  box-shadow: 0 0 10px #8d6e63;
+}
+
+.loading-text {
+  color: #2e7d32;
+  font-family: 'Arial', sans-serif;
+  font-size: 24px;
+  margin-top: 20px;
+  text-shadow: 0 0 8px #4caf50;
+  animation: textPulse 2s infinite ease-in-out;
+}
+
+.tagline {
+  color: #333;
+  font-family: 'Arial', sans-serif;
+  font-size: 16px;
+  margin-top: 10px;
+  text-shadow: 0 0 5px #2e7d32;
+  animation: fadeSlide 3s infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.1); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes ringSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 10px #2e7d32, 0 0 20px #4caf50; }
+  to { text-shadow: 0 0 20px #2e7d32, 0 0 40px #66bb6a; }
+}
+
+@keyframes plantRise {
+  0% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes leavesFlutter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(15deg); }
+}
+
+@keyframes textPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0.7; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-5px); }
+}

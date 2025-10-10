@@ -661,14 +661,24 @@ const ConsumerDashboard = ({ user, onLogout, theme, setTheme, onUpdateUser }) =>
           <motion.div 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6"
+            className="mb-6 flex justify-between items-center"
           >
-            <h1 className="text-3xl font-extrabold bg-gradient-to-r from-emerald-700 to-lime-600 bg-clip-text text-transparent">
-              Welcome, {user?.name || 'Consumer'}!
-            </h1>
-            <p className="text-emerald-700/80 dark:text-emerald-200/80 mt-1">
-              Discover fresh, nutritious products and cooking inspiration
-            </p>
+            <div>
+              <h1 className="text-3xl font-extrabold bg-gradient-to-r from-emerald-700 to-lime-600 bg-clip-text text-transparent">
+                Welcome, {user?.name || 'Consumer'}!
+              </h1>
+              <p className="text-emerald-700/80 dark:text-emerald-200/80 mt-1">
+                Discover fresh, nutritious products and cooking inspiration
+              </p>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={onLogout}
+              className="px-6 py-3 rounded-full text-white font-semibold bg-gradient-to-r from-red-500 to-red-400 shadow-lg hover:shadow-red-500/25 transition-all"
+            >
+              Logout
+            </motion.button>
           </motion.div>
 
           <motion.div 

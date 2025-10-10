@@ -24,14 +24,12 @@ const Register = ({ onRegister }) => {
       ...prev,
       [name]: value
     }))
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
         [name]: ''
       }))
     }
-    // Clear server error when user starts typing
     if (serverError) {
       setServerError('')
     }
@@ -82,14 +80,13 @@ const Register = ({ onRegister }) => {
       setServerError('')
       
       try {
-        const response = await AuthService.signup({
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-          role: formData.role
-        })
+        const response = await AuthService.register(
+          formData.name,      // username
+          formData.email,
+          formData.password,
+          formData.role
+        )
         
-        // Call the onRegister prop to update app state
         onRegister(response.user)
         
       } catch (error) {
@@ -128,7 +125,6 @@ const Register = ({ onRegister }) => {
           </motion.p>
         </div>
 
-        {/* Server Error Message */}
         {serverError && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
