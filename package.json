@@ -6,24 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^4.0.3",
     "axios": "^1.12.2",
     "express": "^4.18.2",
     "framer-motion": "^10.16.4",
     "gh-pages": "^6.3.0",
     "lottie-react": "^2.4.1",
+    "lucide-react": "^0.554.0",
     "qrcode": "^1.5.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-qrcode-logo": "^4.0.0",
     "react-router-dom": "^6.8.1",
     "react-spring": "^10.0.3",
-    "recharts": "^3.1.2",
-    "vite": "^7.1.3"
+    "recharts": "^3.1.2"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",
@@ -38,9 +37,17 @@
     "tailwindcss": "^3.3.3",
     "vite": "^7.1.7"
   },
-  "description": "## Realtime Camera Fruit Detection",
+  "description": "Realtime Camera Fruit Detection",
   "main": "postcss.config.js",
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anni-san/FarmXChainXAiXBackend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Anni-san/FarmXChainXAiXBackend/issues"
+  },
+  "homepage": "https://github.com/Anni-san/FarmXChainXAiXBackend#readme"
 }
